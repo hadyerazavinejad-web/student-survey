@@ -2,89 +2,96 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10172a"><title>بانک اطلاعات رشته‌های دانشگاه</title>
+<meta name="theme-color" content="#f6f3ed"><title>فرم اطلاعات رشته‌ها</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#131c32;--panel2:#1a2742;--line:#2b3a58;--text:#edf2ff;--muted:#a5b2ca;--blue:#8da8ff;--gold:#e7d6a8;--green:#65d6a0;--red:#ff8795}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#26365b 0,transparent 36%),var(--bg);color:var(--text);font-family:Vazirmatn, sans-serif;min-height:100vh;padding:24px 14px 60px}
-.wrap{max-width:920px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#738cff,#a58bdb);display:grid;place-items:center;font-size:22px;color:#10172a;font-weight:800}.eyebrow{font-size:12px;color:var(--muted)}h1{font-size:clamp(22px,4vw,32px);margin:3px 0;font-weight:800}.tag{background:#f1e7cc;color:#5a4b2d;padding:6px 12px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
-.card{background:linear-gradient(145deg,rgba(24,36,62,.97),rgba(17,26,46,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 18px 55px #0003;margin-bottom:16px}.intro{color:var(--muted);line-height:2;font-size:14px;margin:6px 0 0}.notice{border:1px solid #53648a;background:#202e4a;border-radius:14px;padding:12px 14px;color:#dbe5ff;font-size:13px;line-height:1.9;margin-top:16px}
-h2{font-size:18px;margin:0 0 14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.btn{border:0;border-radius:12px;padding:11px 16px;font:600 13px Vazirmatn;cursor:pointer;background:var(--blue);color:#10172a}.btn.secondary{background:#263653;color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#0e172a;color:var(--text);border-radius:11px;padding:12px;font:14px Vazirmatn;outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #8da8ff20}textarea{min-height:92px;resize:vertical}label{display:block;color:#dbe4f7;font-size:13px;margin:0 0 7px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.wide{grid-column:1/-1}
-.list{display:grid;gap:10px}.record{border:1px solid var(--line);border-radius:15px;padding:15px;background:#111b30}.record h3{margin:0;font-size:15px}.pill{font-size:11px;padding:4px 9px;border-radius:30px;background:#4a3c22;color:#f2d89b}.pill.done{background:#153d35;color:#8ce5bd}.progress{height:6px;background:#2b3850;border-radius:9px;overflow:hidden;margin:10px 0 5px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#7e9bff,#9d8bd8)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:9px 13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);cursor:pointer;background:transparent;font:13px Vazirmatn}.tab.active{background:#263653;color:white;border-color:#536b9d}.section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.section:first-child{border:0;padding:0;margin:0}.section-title{font-size:15px;font-weight:700;margin-bottom:13px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.status{font-size:13px;line-height:1.8;margin-top:12px;color:var(--green)}.status.error{color:var(--red)}.hidden{display:none!important}.share{background:#0c1527;border:1px dashed #647aa5;border-radius:12px;padding:12px;overflow-wrap:anywhere;line-height:1.9;font-size:12px}.empty{text-align:center;color:var(--muted);padding:22px 8px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
-@media(max-width:600px){body{padding:16px 10px 40px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.card{border-radius:17px}.btn{flex:1}.actions .btn{min-width:130px}}
+:root{--bg:#f6f3ed;--paper:#fffefa;--ink:#252821;--muted:#77796f;--line:#e6e2d9;--accent:#66765a;--soft:#edf0e8;--danger:#b64b42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif;min-height:100vh;padding:24px 14px 48px}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top h1{font-size:22px;margin:0;font-weight:700}.top span{font-size:12px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 35px #39311b0a}
+.progress{display:flex;gap:6px;margin:0 0 22px}.progress span{height:5px;border-radius:8px;background:#e8e5dd;flex:1}.progress span.active{background:var(--accent)}
+.step-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.step-head h2{font-size:18px;margin:0}.step-head small{color:var(--muted);font-size:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{min-width:0}.wide{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}input,select,textarea{width:100%;border:1px solid #dedbd2;border-radius:10px;background:#fff;color:var(--ink);padding:12px;font:14px Vazirmatn;outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #66765a18}textarea{min-height:94px;resize:vertical}input::placeholder,textarea::placeholder{color:#aaa99f}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.btn{border:0;border-radius:10px;padding:11px 20px;font:600 13px Vazirmatn;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:13px;line-height:1.9;margin-top:14px;color:var(--accent)}.status.error{color:var(--danger)}.hidden{display:none!important}.subtle{font-size:12px;color:var(--muted);margin:0 0 16px}.record-list{margin-top:16px;display:grid;gap:8px}.record{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.record button{background:var(--soft);border:0;border-radius:8px;padding:8px 12px;font:12px Vazirmatn;color:var(--ink)}
+.share{direction:ltr;text-align:left;overflow-wrap:anywhere;background:#f3f1eb;border-radius:9px;padding:10px;font-size:12px;margin-top:8px}
+@media(max-width:560px){body{padding:14px 9px 30px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.top h1{font-size:19px}.btn{flex:1}.nav{position:sticky;bottom:0;background:var(--paper);padding-top:10px}}
 </style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">د</div><div><div class="eyebrow">سامانه گردآوری اطلاعات آموزشی</div><h1>بانک اطلاعات رشته‌های دانشگاه</h1></div></div><span class="tag">مدل UI</span></header>
-<section class="card"><div class="row"><div><h2>اطلاعات را هر زمان که خواستید تکمیل کنید</h2><p class="intro">لازم نیست همه اطلاعات را یک‌جا داشته باشید. رشته را انتخاب کنید، هر مقدار اطلاعات در دسترس دارید ثبت کنید و لینک اختصاصی ادامه را برای خودتان نگه دارید.</p></div></div><div class="notice">🔐 لینک ادامه، شناسه اختصاصی پرونده رشته است. آن را نگه دارید و فقط با افراد مورد اعتماد به اشتراک بگذارید. برای جلوگیری از ثبت تکراری، هر رشته یک پرونده دارد.</div></section>
-<section class="card" id="recordsCard"><div class="row"><div><h2>پرونده‌های ثبت‌شده</h2><div class="muted">پرونده‌هایی که قبلاً در این مرورگر ذخیره کرده‌اید یا از سرور دریافت شده‌اند.</div></div><button class="btn secondary" id="refresh">به‌روزرسانی فهرست</button></div><div class="list" id="records"><div class="empty">برای دیدن پرونده‌ها، فهرست را به‌روزرسانی کنید یا یک رشته جدید بسازید.</div></div></section>
-<section class="card" id="editor"><div class="row"><div><h2 id="formTitle">ثبت اطلاعات یک رشته</h2><div class="muted">همه فیلدها اختیاری‌اند؛ فقط نام رشته برای شناسایی پرونده لازم است.</div></div><button class="btn ghost" id="newRecord">＋ پرونده جدید</button></div>
-<div class="section"><div class="grid">
-<div class="field"><label for="major">نام رشته</label><input id="major" placeholder="مثلاً مهندسی کامپیوتر" list="majors"><datalist id="majors"><option>مهندسی کامپیوتر</option><option>مهندسی برق</option><option>حسابداری</option><option>روان‌شناسی</option><option>حقوق</option></datalist></div>
+<body><main>
+<header class="top"><h1>فرم اطلاعات رشته‌ها</h1><span id="recordLabel">پرونده جدید</span></header>
+<section class="card">
+<div class="progress" id="progress"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="step-head"><h2 id="stepTitle">مشخصات رشته</h2><small id="stepCount">مرحله ۱ از ۶</small></div>
+<form id="wizard" novalidate>
+<section class="step" data-title="مشخصات رشته">
+<div class="fields">
+<div class="field"><label for="major">نام رشته *</label><input id="major" required placeholder="مثلاً مهندسی کامپیوتر" list="majors"><datalist id="majors"><option>مهندسی کامپیوتر</option><option>مهندسی برق</option><option>حسابداری</option><option>روان‌شناسی</option><option>حقوق</option></datalist></div>
 <div class="field"><label for="degree">مقطع تحصیلی</label><select id="degree"><option value="">انتخاب کنید</option><option>کاردانی</option><option>کارشناسی</option><option>کارشناسی ارشد</option><option>دکتری</option></select></div>
-<div class="field"><label for="personLocation">محل استقرار مدیر گروه یا مشاور رشته</label><input id="personLocation" placeholder="مثلاً ساختمان آموزشی، طبقه دوم، اتاق ۲۰۵"></div>
-<div class="field"><label for="location">محل مراجعه واحد آموزشی (در صورت وجود)</label><input id="location" placeholder="ساختمان یا محل مراجعه"></div>
-</div></div>
-<div class="section"><div class="section-title">مدیریت گروه آموزشی</div><div class="grid">
-<div class="field"><label for="manager">نام و نام خانوادگی مدیر گروه</label><input id="manager"></div><div class="field"><label for="phone">شماره تماس یا داخلی عمومی</label><input id="phone" inputmode="tel"></div>
-<div class="field"><label for="email">ایمیل سازمانی</label><input id="email" type="email"></div><div class="field"><label for="office">محل دفتر مدیر گروه</label><input id="office"></div>
-<div class="field"><label for="hours">ساعات مراجعه</label><input id="hours" placeholder="مثلاً شنبه تا دوشنبه، ۱۰ تا ۱۲"></div>
-</div></div>
-<div class="section"><div class="section-title">راه‌های ارتباطی</div><div class="grid">
-<div class="field"><label for="website">وب‌سایت رسمی</label><input id="website" type="url" placeholder="https://"></div><div class="field"><label for="telegram">تلگرام</label><input id="telegram" placeholder="لینک کانال یا گروه"></div>
-<div class="field"><label for="messenger">ایتا / بله / سایر پیام‌رسان‌ها</label><input id="messenger"></div><div class="field"><label for="social">سایر لینک‌ها</label><input id="social"></div>
-</div></div>
-<div class="section"><div class="section-title">معرفی و امکانات رشته</div><div class="grid">
-<div class="field wide"><label for="intro">معرفی کوتاه رشته</label><textarea id="intro"></textarea></div>
-<div class="field wide"><label for="activities">فعالیت‌ها، گرایش‌ها و زمینه‌های علمی</label><textarea id="activities"></textarea></div>
+<div class="field wide"><label for="intro">معرفی کوتاه رشته</label><textarea id="intro" placeholder="معرفی و توضیح کوتاه درباره رشته"></textarea></div>
+<div class="field wide"><label for="activities">گرایش‌ها و زمینه‌های علمی</label><textarea id="activities"></textarea></div>
+</div></section>
+<section class="step hidden" data-title="مدیریت گروه آموزشی">
+<div class="fields">
+<div class="field"><label for="manager">نام مدیر گروه یا مشاور رشته</label><input id="manager"></div>
+<div class="field"><label for="phone">شماره تماس یا داخلی عمومی</label><input id="phone" inputmode="tel"></div>
+<div class="field"><label for="email">ایمیل سازمانی</label><input id="email" type="email"></div>
+<div class="field"><label for="office">محل دفتر</label><input id="office"></div>
+<div class="field wide"><label for="hours">ساعات مراجعه</label><input id="hours" placeholder="مثلاً شنبه تا دوشنبه، ۱۰ تا ۱۲"></div>
+<div class="field wide"><label for="personLocation">محل استقرار مدیر گروه یا مشاور رشته</label><input id="personLocation" placeholder="مثلاً ساختمان آموزشی، طبقه دوم، اتاق ۲۰۵"></div>
+</div></section>
+<section class="step hidden" data-title="راه‌های ارتباطی">
+<div class="fields">
+<div class="field wide"><label for="website">وب‌سایت رسمی</label><input id="website" type="url" placeholder="https://"></div>
+<div class="field"><label for="telegram">تلگرام</label><input id="telegram" placeholder="لینک کانال یا گروه"></div>
+<div class="field"><label for="messenger">ایتا، بله یا سایر پیام‌رسان‌ها</label><input id="messenger"></div>
+<div class="field wide"><label for="social">سایر لینک‌ها</label><input id="social"></div>
+</div></section>
+<section class="step hidden" data-title="امکانات آموزشی">
+<div class="fields">
 <div class="field wide"><label for="facilities">آزمایشگاه‌ها، کارگاه‌ها و امکانات آموزشی</label><textarea id="facilities"></textarea></div>
-</div></div>
-<div class="section"><div class="section-title">راهنمای مراجعه حضوری</div><div class="grid">
-<div class="field"><label for="building">ساختمان و طبقه</label><input id="building"></div><div class="field"><label for="room">شماره اتاق</label><input id="room"></div>
-<div class="field wide"><label for="directions">مسیر دسترسی و نشانه‌ها</label><textarea id="directions"></textarea></div>
-</div></div>
-<div class="section"><div class="section-title">وضعیت و توضیحات</div><div class="grid">
-<div class="field"><label for="confidence">میزان اطمینان به اطلاعات</label><select id="confidence"><option value="">انتخاب نشده</option><option>اطمینان بالا؛ از منبع رسمی</option><option>اطمینان متوسط؛ تأییدشده توسط مطلع</option><option>اطلاعات اولیه؛ نیازمند بررسی</option></select></div>
+<div class="field wide"><label for="notes">توضیحات تکمیلی و اطلاعات نامشخص</label><textarea id="notes"></textarea></div>
+</div></section>
+<section class="step hidden" data-title="مراجعه حضوری">
+<div class="fields">
+<div class="field"><label for="location">محل مراجعه واحد آموزشی</label><input id="location" placeholder="ساختمان یا محل مراجعه"></div>
+<div class="field"><label for="building">ساختمان و طبقه</label><input id="building"></div>
+<div class="field"><label for="room">شماره اتاق</label><input id="room"></div>
 <div class="field"><label for="verified">تاریخ آخرین بررسی</label><input id="verified" type="date"></div>
-<div class="field wide"><label for="notes">توضیحات تکمیلی / موارد نامشخص</label><textarea id="notes"></textarea></div>
-</div></div>
-<div class="actions"><button class="btn" id="save">ذخیره اطلاعات فعلی</button><button class="btn secondary" id="complete">تأیید نهایی و تکمیل پرونده</button></div>
-<div class="status" id="status" role="status" aria-live="polite"></div><div class="hidden" id="shareArea"><div class="muted">لینک اختصاصی ادامه تکمیل این رشته:</div><div class="share" id="shareLink"></div><div class="actions"><button class="btn secondary" id="copy">کپی لینک ادامه</button></div></div>
-</section><footer class="muted" style="text-align:center;padding:10px">اطلاعات تماس اشخاص فقط در صورت عمومی بودن یا داشتن اجازه ثبت شود.</footer>
+<div class="field wide"><label for="directions">مسیر دسترسی و نشانه‌ها</label><textarea id="directions"></textarea></div>
+</div></section>
+<section class="step hidden" data-title="بازبینی و ثبت">
+<p class="subtle">اطلاعات واردشده را بررسی کنید و سپس ثبت نهایی را بزنید.</p>
+<div id="review" class="fields"></div>
+<div class="fields" style="margin-top:15px">
+<div class="field wide"><label for="confidence">میزان اطمینان به اطلاعات</label><select id="confidence"><option value="">انتخاب نشده</option><option>اطمینان بالا؛ از منبع رسمی</option><option>اطمینان متوسط؛ تأییدشده توسط مطلع</option><option>اطلاعات اولیه؛ نیازمند بررسی</option></select></div>
+</div>
+</section>
+</form>
+<div class="nav"><button class="btn secondary" id="back" type="button" disabled>مرحله قبل</button><button class="btn primary" id="next" type="button">مرحله بعد</button></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div id="shareArea" class="hidden"><p class="subtle">لینک ادامه این پرونده</p><div class="share" id="shareLink"></div><button class="btn secondary" id="copy" type="button" style="margin-top:8px">کپی لینک</button></div>
+</section>
+<section class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:14px">پرونده‌های ثبت‌شده</strong><button class="btn secondary" id="refresh" type="button">به‌روزرسانی</button></div><div class="record-list" id="records"><p class="subtle">فهرست پس از اتصال به Google Sheets نمایش داده می‌شود.</p></div></section>
 </main><iframe name="saveFrame" id="saveFrame" class="hidden"></iframe>
 <script>
 const SCRIPT_URL="PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-const fields=["major","degree","personLocation","location","manager","phone","email","office","hours","website","telegram","messenger","social","intro","activities","facilities","building","room","directions","confidence","verified","notes"];
-let currentId=new URLSearchParams(location.search).get("id")||"", currentComplete=false, pendingSave=false;
-const $=id=>document.getElementById(id);
-function val(id){return $(id).value.trim()}
-function setStatus(msg,error=false){$("status").textContent=msg;$("status").classList.toggle("error",error)}
-function values(){const o={};fields.forEach(k=>o[k]=val(k));return o}
-function fill(data){fields.forEach(k=>$(k).value=data[k]||"");currentComplete=!!data.complete; $("formTitle").textContent=(data.major||"پرونده رشته")+" · "+(currentComplete?"تکمیل‌شده":"قابل ویرایش")}
-function linkFor(id){return location.origin+location.pathname+"?id="+encodeURIComponent(id)}
-function showShare(id){$("shareArea").classList.remove("hidden");$("shareLink").textContent=linkFor(id)}
+const fields=["major","degree","intro","activities","manager","phone","email","office","hours","personLocation","website","telegram","messenger","social","facilities","notes","location","building","room","verified","directions","confidence"];
+const labels={major:"نام رشته",degree:"مقطع تحصیلی",intro:"معرفی رشته",activities:"گرایش‌ها و زمینه‌های علمی",manager:"نام مدیر گروه یا مشاور",phone:"شماره تماس",email:"ایمیل سازمانی",office:"محل دفتر",hours:"ساعات مراجعه",personLocation:"محل استقرار مدیر گروه یا مشاور",website:"وب‌سایت رسمی",telegram:"تلگرام",messenger:"پیام‌رسان‌ها",social:"سایر لینک‌ها",facilities:"امکانات آموزشی",notes:"توضیحات",location:"محل مراجعه واحد آموزشی",building:"ساختمان و طبقه",room:"شماره اتاق",verified:"تاریخ آخرین بررسی",directions:"مسیر دسترسی",confidence:"میزان اطمینان"};
+const $=id=>document.getElementById(id),steps=[...document.querySelectorAll(".step")];let current=0,currentId=new URLSearchParams(location.search).get("id")||"",pendingId="",pendingComplete=false,pending=false;
+function value(k){return $(k).value.trim()}function values(){const o={};fields.forEach(k=>o[k]=value(k));return o}
+function status(t,error=false){$("status").textContent=t;$("status").classList.toggle("error",error)}
+function showStep(n){current=n;steps.forEach((s,i)=>s.classList.toggle("hidden",i!==n));$("stepTitle").textContent=steps[n].dataset.title;$("stepCount").textContent="مرحله "+(n+1)+" از "+steps.length;[...$("progress").children].forEach((x,i)=>x.classList.toggle("active",i<=n));$("back").disabled=n===0;$("next").textContent=n===steps.length-1?"ثبت نهایی":"مرحله بعد";if(n===steps.length-1)makeReview()}
+function makeReview(){$("review").innerHTML=fields.filter(k=>value(k)).map(k=>'<div class="field"><label>'+labels[k]+'</label><div style="font-size:13px;padding:9px 11px;background:#f3f1eb;border-radius:8px;overflow-wrap:anywhere">'+escapeHtml(value(k))+'</div></div>').join("")||'<p class="subtle">هنوز اطلاعاتی وارد نشده است.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function newId(){return "major-"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+crypto.getRandomValues(new Uint32Array(4)).join("-"))}
-function loadRemote(id,done){if(SCRIPT_URL.includes("PASTE_")){done(null,"اتصال Google Sheets هنوز راه‌اندازی نشده است.");return}
- const cb="cb_"+Math.random().toString(36).slice(2);window[cb]=data=>{delete window[cb];script.remove();done(data,null)};const script=document.createElement("script");script.src=SCRIPT_URL+"?action=get&id="+encodeURIComponent(id)+"&callback="+cb+"&t="+Date.now();script.onerror=()=>{delete window[cb];done(null,"دریافت اطلاعات از Google Sheets ناموفق بود.")};document.body.appendChild(script)}
-function saveRemote(complete){if(!val("major")){setStatus("ابتدا نام رشته را وارد کنید.",true);$("major").focus();return}
- if(SCRIPT_URL.includes("PASTE_")){setStatus("فرم آماده است، اما برای ذخیره دائمی باید URL وب‌اپ Google Apps Script را در فایل تنظیم کنید.",true);return}
- const id=currentId||newId(),data=values();data.id=id;data.complete=complete?"TRUE":"FALSE";data.updatedAt=new Date().toISOString();
- const form=document.createElement("form");form.method="post";form.action=SCRIPT_URL;form.target="saveFrame";form.className="hidden";
- Object.entries(data).forEach(([k,v])=>{const input=document.createElement("input");input.name=k;input.value=v;form.appendChild(input)});
- document.body.appendChild(form);pendingSave=true;$("save").disabled=$("complete").disabled=true;setStatus("در حال ذخیره اطلاعات…");form.submit();setTimeout(()=>form.remove(),1000);
- window.saveTimeout=setTimeout(()=>{if(pendingSave){pendingSave=false;$("save").disabled=$("complete").disabled=false;setStatus("پاسخی از سرور دریافت نشد. اتصال Apps Script و دسترسی انتشار را بررسی کنید.",true)}},18000);
- window.pendingRecordId=id;window.pendingComplete=complete;
-}
-window.addEventListener("message",e=>{if(e.data?.type!=="major-form-result")return;clearTimeout(window.saveTimeout);pendingSave=false;$("save").disabled=$("complete").disabled=false;if(e.data.ok){currentId=window.pendingRecordId;currentComplete=window.pendingComplete;history.replaceState({}, "",linkFor(currentId));showShare(currentId);setStatus(currentComplete?"پرونده با موفقیت تکمیل و ذخیره شد.":"اطلاعات ذخیره شد. هر زمان خواستید با لینک بالا ادامه دهید.");$("formTitle").textContent=val("major")+" · "+(currentComplete?"تکمیل‌شده":"ناقص");loadRecords()}else setStatus("ذخیره انجام نشد: "+(e.data.message||"خطای نامشخص"),true)});
-function loadRecords(){if(SCRIPT_URL.includes("PASTE_")){$("records").innerHTML='<div class="empty">پس از اتصال Google Sheets، فهرست پرونده‌ها در این بخش نمایش داده می‌شود.</div>';return}
- const cb="list_"+Math.random().toString(36).slice(2);window[cb]=rows=>{delete window[cb];s.remove();renderRecords(rows||[])};const s=document.createElement("script");s.src=SCRIPT_URL+"?action=list&callback="+cb+"&t="+Date.now();s.onerror=()=>{$("records").innerHTML='<div class="empty">دریافت فهرست ناموفق بود.</div>'};document.body.appendChild(s)}
-function renderRecords(rows){if(!rows.length){$("records").innerHTML='<div class="empty">هنوز پرونده‌ای ثبت نشده است.</div>';return}
- $("records").innerHTML=rows.map(r=>{const done=String(r.complete).toUpperCase()==="TRUE";const pct=fields.filter(k=>String(r[k]||"").trim()).length;return '<article class="record"><div class="row"><h3>'+esc(r.major||"رشته بدون نام")+'</h3><span class="pill '+(done?"done":"")+'">'+(done?"کامل":"ناقص")+'</span></div><div class="progress"><span style="width:'+Math.round(pct/fields.length*100)+'%"></span></div><div class="row"><span class="muted">'+pct+' فیلد دارای اطلاعات</span><button class="btn secondary" data-open="'+esc(r.id)+'">باز کردن پرونده</button></div></article>'}).join("");$("records").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{location.href=linkFor(b.dataset.open)})}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("save").onclick=()=>saveRemote(false);$("complete").onclick=()=>saveRemote(true);$("newRecord").onclick=()=>{currentId="";history.replaceState({},"",location.pathname);fill({});$("shareArea").classList.add("hidden");setStatus("پرونده جدید آماده ثبت است.")};$("refresh").onclick=loadRecords;$("copy").onclick=()=>navigator.clipboard.writeText($("shareLink").textContent).then(()=>setStatus("لینک کپی شد.")).catch(()=>setStatus("کپی خودکار ممکن نیست؛ لینک را دستی انتخاب کنید.",true));
-$("saveFrame").addEventListener("load",()=>{});
-if(currentId){loadRemote(currentId,(data,error)=>{if(data&&data.ok){fill(data.record);showShare(currentId);setStatus("اطلاعات قبلی بارگذاری شد؛ می‌توانید آن را ویرایش یا تکمیل کنید.")}else setStatus(error||"پرونده پیدا نشد یا اتصال سرور آماده نیست.",true)})}
-loadRecords();
+function linkFor(id){return location.origin+location.pathname+"?id="+encodeURIComponent(id)}
+function fill(d){fields.forEach(k=>$(k).value=d[k]||"");$("recordLabel").textContent=d.major||"پرونده ذخیره‌شده"}
+function loadRemote(id){if(SCRIPT_URL.includes("PASTE_")){status("اتصال Google Sheets هنوز تنظیم نشده است.",true);return}const cb="get_"+Math.random().toString(36).slice(2);window[cb]=d=>{delete window[cb];s.remove();if(d&&d.ok){fill(d.record);$("shareArea").classList.remove("hidden");$("shareLink").textContent=linkFor(id);status("پرونده بارگذاری شد.")}else status("پرونده پیدا نشد.",true)};const s=document.createElement("script");s.src=SCRIPT_URL+"?action=get&id="+encodeURIComponent(id)+"&callback="+cb+"&t="+Date.now();s.onerror=()=>status("دسترسی به Google Sheets ناموفق بود. آدرس و انتشار وب‌اپ را بررسی کنید.",true);document.body.appendChild(s)}
+function save(){if(!value("major")){showStep(0);$("major").focus();status("نام رشته را وارد کنید.",true);return}if(SCRIPT_URL.includes("PASTE_")){status("اتصال Google Sheets هنوز انجام نشده است؛ آدرس Web App لازم است.",true);return}const id=currentId||newId(),d=values();d.id=id;d.complete="TRUE";d.updatedAt=new Date().toISOString();const f=document.createElement("form");f.method="post";f.action=SCRIPT_URL;f.target="saveFrame";f.className="hidden";Object.entries(d).forEach(([k,v])=>{const x=document.createElement("input");x.name=k;x.value=v;f.appendChild(x)});document.body.appendChild(f);pending=true;pendingId=id;pendingComplete=true;$("next").disabled=$("back").disabled=true;status("در حال ثبت اطلاعات…");f.submit();setTimeout(()=>f.remove(),1000);window.saveTimer=setTimeout(()=>{if(pending){pending=false;$("next").disabled=$("back").disabled=false;status("پاسخی از سرور دریافت نشد. تنظیمات انتشار Apps Script را بررسی کنید.",true)}},18000)}
+window.addEventListener("message",e=>{if(e.data?.type!=="major-form-result")return;clearTimeout(window.saveTimer);pending=false;$("next").disabled=false;$("back").disabled=current===0;if(e.data.ok){currentId=pendingId;history.replaceState({},"",linkFor(currentId));$("shareArea").classList.remove("hidden");$("shareLink").textContent=linkFor(currentId);$("recordLabel").textContent=value("major");status("اطلاعات با موفقیت در Google Sheets ذخیره شد.") ;loadRecords()}else status("ذخیره ناموفق بود: "+(e.data.message||"خطای نامشخص"),true)});
+function loadRecords(){if(SCRIPT_URL.includes("PASTE_"))return;const cb="list_"+Math.random().toString(36).slice(2);window[cb]=rows=>{delete window[cb];s.remove();$("records").innerHTML=rows.length?rows.map(r=>'<div class="record"><span>'+escapeHtml(r.major||"بدون نام")+'</span><button data-id="'+escapeHtml(r.id)+'">باز کردن</button></div>').join(""):'<p class="subtle">هنوز پرونده‌ای ثبت نشده است.</p>';$("records").querySelectorAll("button").forEach(b=>b.onclick=()=>location.href=linkFor(b.dataset.id))};const s=document.createElement("script");s.src=SCRIPT_URL+"?action=list&callback="+cb+"&t="+Date.now();s.onerror=()=>{$("records").innerHTML='<p class="subtle">دریافت فهرست ناموفق بود.</p>'};document.body.appendChild(s)}
+$("back").onclick=()=>{if(current>0)showStep(current-1)};$("next").onclick=()=>{if(current<steps.length-1){if(current===0&&!value("major")){status("نام رشته را وارد کنید.",true);$("major").focus();return}status("");showStep(current+1)}else save()};$("copy").onclick=()=>navigator.clipboard.writeText($("shareLink").textContent).then(()=>status("لینک کپی شد.")).catch(()=>status("لینک را به‌صورت دستی کپی کنید.",true));$("refresh").onclick=loadRecords;
+if(currentId)loadRemote(currentId);loadRecords();showStep(0);
 </script></body></html>
