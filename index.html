@@ -56,7 +56,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);background:#0e172a
 </main><iframe name="saveFrame" id="saveFrame" class="hidden"></iframe>
 <script>
 const SCRIPT_URL="PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-const fields=["major","degree","faculty","location","manager","phone","email","office","hours","website","telegram","messenger","social","intro","activities","facilities","building","room","directions","confidence","verified","notes"];
+const fields=["major","degree","personLocation","location","manager","phone","email","office","hours","website","telegram","messenger","social","intro","activities","facilities","building","room","directions","confidence","verified","notes"];
 let currentId=new URLSearchParams(location.search).get("id")||"", currentComplete=false, pendingSave=false;
 const $=id=>document.getElementById(id);
 function val(id){return $(id).value.trim()}
@@ -65,7 +65,7 @@ function values(){const o={};fields.forEach(k=>o[k]=val(k));return o}
 function fill(data){fields.forEach(k=>$(k).value=data[k]||"");currentComplete=!!data.complete; $("formTitle").textContent=(data.major||"پرونده رشته")+" · "+(currentComplete?"تکمیل‌شده":"قابل ویرایش")}
 function linkFor(id){return location.origin+location.pathname+"?id="+encodeURIComponent(id)}
 function showShare(id){$("shareArea").classList.remove("hidden");$("shareLink").textContent=linkFor(id)}
-function newId(){return "major-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9)}
+function newId(){return "major-"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+crypto.getRandomValues(new Uint32Array(4)).join("-"))}
 function loadRemote(id,done){if(SCRIPT_URL.includes("PASTE_")){done(null,"اتصال Google Sheets هنوز راه‌اندازی نشده است.");return}
  const cb="cb_"+Math.random().toString(36).slice(2);window[cb]=data=>{delete window[cb];script.remove();done(data,null)};const script=document.createElement("script");script.src=SCRIPT_URL+"?action=get&id="+encodeURIComponent(id)+"&callback="+cb+"&t="+Date.now();script.onerror=()=>{delete window[cb];done(null,"دریافت اطلاعات از Google Sheets ناموفق بود.")};document.body.appendChild(script)}
 function saveRemote(complete){if(!val("major")){setStatus("ابتدا نام رشته را وارد کنید.",true);$("major").focus();return}
