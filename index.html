@@ -18,6 +18,7 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}input,selec
 .status{font-size:13px;line-height:1.9;margin-top:14px;color:var(--accent)}.status.error{color:var(--danger)}.hidden{display:none!important}.subtle{font-size:12px;color:var(--muted);margin:0 0 16px}.record-list{margin-top:16px;display:grid;gap:8px}.record{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.record button{background:var(--soft);border:0;border-radius:8px;padding:8px 12px;font:12px Vazirmatn;color:var(--ink)}
 .share{direction:ltr;text-align:left;overflow-wrap:anywhere;background:#f3f1eb;border-radius:9px;padding:10px;font-size:12px;margin-top:8px}
 @media(max-width:560px){body{padding:14px 9px 30px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.top h1{font-size:19px}.btn{flex:1}.nav{position:sticky;bottom:0;background:var(--paper);padding-top:10px}}
+.folders{display:flex;flex-wrap:wrap;gap:8px}.folder{border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);padding:12px 14px;font:600 13px Vazirmatn;cursor:pointer}.folder.active{background:var(--accent);color:#fff}
 </style></head>
 <body><main>
 <header class="top"><h1>فرم اطلاعات رشته‌ها</h1><span id="recordLabel">پرونده جدید</span></header>
@@ -72,7 +73,21 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}input,selec
 <div class="nav"><button class="btn secondary" id="back" type="button" disabled>مرحله قبل</button><button class="btn secondary" id="draft" type="button">ذخیره موقت</button><button class="btn primary" id="next" type="button">مرحله بعد</button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
-</main><iframe name="saveFrame" id="saveFrame" class="hidden"></iframe>
+<section class="card" style="margin-top:14px">
+<strong style="font-size:14px">پوشه‌های رشته‌ها</strong>
+<p class="subtle" style="margin-top:6px">برای تغییر، روی پوشهٔ رشته بزنید.</p>
+<div id="folders" class="folders"></div>
+<div id="login" class="hidden" style="margin-top:14px"><label for="pass">رمز ویرایش</label><input id="pass" type="password" autocomplete="current-password"><button class="btn secondary" id="enter" type="button" style="margin-top:8px">ورود</button></div>
+<div id="editor" class="hidden" style="margin-top:16px">
+<strong id="openName" style="font-size:14px"></strong>
+<p class="subtle" style="margin-top:6px">کدام بخش را می‌خواهید تغییر دهید؟</p>
+<div id="parts" class="folders"></div>
+<div id="editFields" style="margin-top:15px"></div>
+<button class="btn primary hidden" id="apply" type="button" style="margin-top:15px">ثبت تغییرات</button>
+</div>
+<div class="status" id="editStatus" role="status" aria-live="polite"></div>
+</section>
+</main><iframe name="editFrame" class="hidden"></iframe><iframe name="saveFrame" id="saveFrame" class="hidden"></iframe>
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzzKwwvGDw0-SVmxnEnwEpZ9z7kysaEmsE-JQoKXke95AGYTlnSKmZ4TVD4shF5t_aYrQ/exec";
 const fields=["major","degree","intro","activities","manager","phone","email","office","hours","personLocation","website","telegram","messenger","social","facilities","notes","location","building","room","verified","directions","confidence"];
@@ -87,4 +102,20 @@ function newId(){return "major-"+(crypto.randomUUID?crypto.randomUUID():Date.now
 function save(complete=true){if(!value("major")){showStep(0);$("major").focus();status("نام رشته را وارد کنید.",true);return}if(SCRIPT_URL.includes("PASTE_")){status("اتصال Google Sheets هنوز انجام نشده است؛ آدرس Web App لازم است.",true);return}const id=currentId||newId(),d=values();d.id=id;d.complete=complete?"TRUE":"FALSE";d.updatedAt=new Date().toISOString();const f=document.createElement("form");f.method="post";f.action=SCRIPT_URL;f.target="saveFrame";f.className="hidden";Object.entries(d).forEach(([k,v])=>{const x=document.createElement("input");x.name=k;x.value=v;f.appendChild(x)});document.body.appendChild(f);pending=true;pendingId=id;pendingComplete=complete;$("next").disabled=$("back").disabled=$("draft").disabled=true;status("در حال ذخیره اطلاعات…");f.submit();setTimeout(()=>f.remove(),1000);window.saveTimer=setTimeout(()=>{if(pending){pending=false;$("next").disabled=$("draft").disabled=false;$("back").disabled=current===0;status("پاسخی از سرور دریافت نشد. تنظیمات انتشار Apps Script را بررسی کنید.",true)}},18000)}
 window.addEventListener("message",e=>{if(e.data?.type!=="major-form-result")return;clearTimeout(window.saveTimer);pending=false;$("next").disabled=$("draft").disabled=false;$("back").disabled=current===0;if(e.data.ok){currentId=pendingId;$("recordLabel").textContent=value("major");status(pendingComplete?"اطلاعات با موفقیت ثبت شد.":"پیش‌نویس ذخیره شد.")}else status("ذخیره ناموفق بود: "+(e.data.message||"خطای نامشخص"),true)});
 $("back").onclick=()=>{if(current>0)showStep(current-1)};$("draft").onclick=()=>save(false);$("next").onclick=()=>{if(current<steps.length-1){if(current===0&&!value("major")){status("نام رشته را وارد کنید.",true);$("major").focus();return}status("");showStep(current+1)}else save(true)};showStep(0);
+let records=[],names=[],waiting=null,password="",unlocked=false,openId="",part=-1,namesDirty=false;
+function editStatus(t,error=false){$("editStatus").textContent=t;$("editStatus").classList.toggle("error",error)}
+function send(data,done){if(waiting)return;if(SCRIPT_URL.includes("PASTE_"))return editStatus("اتصال Google Sheets تنظیم نشده است.",true);const req=newId(),f=document.createElement("form");f.method="post";f.action=SCRIPT_URL;f.target="editFrame";f.className="hidden";Object.entries({...data,password,req}).forEach(([k,v])=>{const x=document.createElement("textarea");x.name=k;x.value=v;f.appendChild(x)});document.body.appendChild(f);waiting={req,done,timer:setTimeout(()=>{waiting=null;busy(false);editStatus("پاسخی از سرور دریافت نشد.",true)},18000)};busy(true);editStatus("لطفاً صبر کنید…");f.submit();f.remove()}
+function busy(b){document.querySelectorAll("#folders button,#parts button,#enter,#apply").forEach(x=>x.disabled=b)}
+window.addEventListener("message",e=>{const d=e.data;if(d?.type!=="major-edit-result"||!waiting||d.req!==waiting.req)return;const w=waiting;waiting=null;clearTimeout(w.timer);busy(false);if(d.ok)w.done(d);else editStatus(d.message||"خطای نامشخص",true);if(namesDirty)loadNames()});
+function button(text,active,click){const x=document.createElement("button");x.type="button";x.className="folder"+(active?" active":"");x.textContent=text;x.onclick=click;return x}
+function drawFolders(){$("folders").replaceChildren(...names.map(r=>button("📁 "+r.major+(r.degree?" - "+r.degree:""),r.id===openId,()=>openFolder(r.id))));if(!names.length)$("folders").textContent="هنوز رشته‌ای ثبت نشده است."}
+function loadNames(){if(waiting){namesDirty=true;return}namesDirty=false;const message=$("editStatus").textContent;send({action:"names"},d=>{names=d.records;drawFolders();editStatus(message==="لطفاً صبر کنید…"?"":message)})}
+function openFolder(id){openId=id;part=-1;drawFolders();if(!unlocked){$("login").classList.remove("hidden");editStatus("");$("pass").focus();return}load()}
+function load(message){send({action:"records"},d=>{records=d.records;unlocked=true;$("login").classList.add("hidden");drawEditor();editStatus(message||"")})}
+function drawEditor(){const r=records.find(x=>x.id===openId);$("editor").classList.toggle("hidden",!r);if(!r)return;$("openName").textContent="📂 "+r.major+(r.degree?" - "+r.degree:"");$("parts").replaceChildren(...steps.slice(0,-1).map((s,i)=>button(s.dataset.title,i===part,()=>{part=i;editStatus("");drawEditor()})));const box=$("editFields");box.innerHTML="";$("apply").classList.toggle("hidden",part<0);if(part<0)return;const copy=steps[part].querySelector(".fields").cloneNode(true);copy.querySelectorAll("datalist").forEach(x=>x.remove());copy.querySelectorAll("label").forEach(l=>l.htmlFor="edit_"+l.htmlFor);box.appendChild(copy);copy.querySelectorAll("input,select,textarea").forEach(x=>{const k=x.id;x.id="edit_"+k;x.dataset.key=k;x.value=r[k]||"";x.dataset.old=x.value})}
+$("enter").onclick=()=>{password=$("pass").value;if(!password)return editStatus("رمز را وارد کنید.",true);load()};
+$("pass").onkeydown=e=>{if(e.key==="Enter")$("enter").click()};
+$("apply").onclick=()=>{const changes={};$("editFields").querySelectorAll("[data-key]").forEach(x=>{if(x.value!==x.dataset.old)changes[x.dataset.key]=x.value.trim()});if(!Object.keys(changes).length)return editStatus("تغییری انجام نشده است.",true);send({action:"update",id:openId,...changes},()=>{namesDirty=true;load("تغییرات ثبت شد.")})};
+window.addEventListener("message",e=>{if(e.data?.type==="major-form-result"&&e.data.ok)loadNames()});
+loadNames();
 </script></body></html>
